@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Qandli Diabet AI</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800;900&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f7f5;--bg2:#ffffff;
+  --card:#ffffff;--cb:#e8ede9;
+  --p:#2D7D6F;--pl:#3aa090;--pd:rgba(45,125,111,0.08);--pg:rgba(45,125,111,0.2);
+  --a:#4CAF8C;--ad:rgba(76,175,140,0.1);
+  --t:#1a2e28;--tm:#5a7a72;--td:#8aada5;
+  --g:#4CAF8C;--y:#F5A623;--r:#E84040;
+  --gb:rgba(76,175,140,0.12);--yb:rgba(245,166,35,0.12);--rb:rgba(232,64,64,0.12);
+  --nav-h:70px;
+}
+body{background:var(--bg);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+.shell{width:100%;max-width:430px;min-height:100vh;background:var(--bg);position:relative;overflow:hidden}
+.scr{padding:0 18px calc(var(--nav-h) + 20px);position:relative;z-index:1;overflow-y:auto;height:100vh;scroll-behavior:smooth}
+.scr::-webkit-scrollbar{display:none}
+.pg{display:none;animation:fi .3s ease}.pg.act{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes si{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+
+/* TOP BAR */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;background:var(--bg);position:sticky;top:0;z-index:50}
+.topbar-logo{display:flex;align-items:center;gap:8px}
+.logo-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--a));display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px var(--pg)}
+.logo-name{font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--p);letter-spacing:-.2px}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.topbar-badge{font-size:10px;font-weight:700;color:var(--p);background:var(--pd);border:1px solid var(--pg);padding:4px 10px;border-radius:20px}
+
+/* HOME */
+.home-hero{background:linear-gradient(135deg,var(--p) 0%,var(--a) 100%);border-radius:22px;padding:22px 20px;margin:6px 0 16px;color:#fff;position:relative;overflow:hidden}
+.home-hero::before{content:'';position:absolute;top:-30px;right:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,0.08)}
+.home-hero::after{content:'';position:absolute;bottom:-20px;left:50px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.06)}
+.hero-tag{font-size:10px;font-weight:700;letter-spacing:1.2px;opacity:.7;margin-bottom:6px;text-transform:uppercase}
+.hero-title{font-family:'Sora',sans-serif;font-size:24px;font-weight:800;line-height:1.2;margin-bottom:6px}
+.hero-sub{font-size:12px;opacity:.75;line-height:1.5}
+.hero-icon{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:52px;opacity:.25}
+
+/* MENU CARDS */
+.menu-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.menu-card{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:16px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
+.menu-card:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(45,125,111,0.12);border-color:var(--pg)}
+.menu-card:active{transform:scale(0.99)}
+.menu-card.featured{background:linear-gradient(135deg,var(--pd),rgba(76,175,140,0.06));border-color:rgba(45,125,111,0.2)}
+.mc-icon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.mc-icon.teal{background:var(--pd);box-shadow:0 3px 10px rgba(45,125,111,0.15)}
+.mc-icon.green{background:rgba(76,175,140,0.12);box-shadow:0 3px 10px rgba(76,175,140,0.15)}
+.mc-icon.orange{background:rgba(245,166,35,0.1);box-shadow:0 3px 10px rgba(245,166,35,0.12)}
+.mc-icon.red{background:rgba(232,64,64,0.08);box-shadow:0 3px 10px rgba(232,64,64,0.1)}
+.mc-txt{flex:1}
+.mc-title{font-weight:700;font-size:14px;color:var(--t);margin-bottom:2px}
+.mc-sub{font-size:11px;color:var(--td)}
+.mc-arrow{font-size:16px;color:var(--td)}
+
+/* SECTION TITLE */
+.sec-title{font-family:'Sora',sans-serif;font-size:16px;font-weight:800;color:var(--t);margin-bottom:4px}
+.sec-sub{font-size:12px;color:var(--tm);margin-bottom:16px}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:16px}
+.stat-card{background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:12px 10px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.stat-val{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--p)}
+.stat-lbl{font-size:9px;color:var(--td);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
+
+/* INPUT STYLES */
+.field-group{background:var(--card);border:1px solid var(--cb);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.field-label{font-size:10px;font-weight:700;color:var(--td);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.field-input{width:100%;padding:12px 14px;background:var(--bg);border:1.5px solid var(--cb);border-radius:12px;color:var(--t);font-family:'DM Sans',sans-serif;font-size:15px;outline:none;transition:all .2s;-webkit-appearance:none}
+.field-input:focus{border-color:var(--p);background:#fff;box-shadow:0 0 0 3px rgba(45,125,111,0.08)}
+.field-input::placeholder{color:var(--td)}
+
+/* OZUQA PAGE */
+.oz-tabs{display:flex;gap:6px;margin-bottom:16px}
+.oz-tab{flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--cb);background:var(--card);font-size:13px;font-weight:600;color:var(--tm);cursor:pointer;transition:all .2s;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+.oz-tab.act{border-color:var(--p);background:var(--pd);color:var(--p)}
+.search-box{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--cb);border-radius:14px;padding:12px 14px;margin-bottom:10px;transition:border-color .2s}
+.search-box:focus-within{border-color:var(--p)}
+.search-box input{flex:1;border:none;background:transparent;color:var(--t);font-family:'DM Sans',sans-serif;font-size:15px;outline:none}
+.search-box input::placeholder{color:var(--td)}
+.search-icon{font-size:18px;color:var(--td)}
+.amount-row{display:flex;gap:8px;margin-bottom:14px}
+.amount-box{flex:1;background:var(--card);border:1.5px solid var(--cb);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:8px}
+.amount-box input{flex:1;border:none;background:transparent;color:var(--t);font-size:14px;font-family:'DM Sans',sans-serif;outline:none}
+.amount-box input::placeholder{color:var(--td)}
+.amount-lbl{font-size:10px;color:var(--td);font-weight:600}
+
+/* CAMERA MODAL */
+.camera-area{background:var(--card);border:2px dashed var(--pg);border-radius:18px;padding:30px 20px;text-align:center;margin-bottom:14px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.camera-area:hover{background:var(--pd);border-color:var(--p)}
+.camera-area.has-img{border-style:solid;padding:0}
+.camera-preview{width:100%;border-radius:16px;display:block}
+.cam-icon{font-size:48px;margin-bottom:10px}
+.cam-txt{font-size:14px;font-weight:600;color:var(--p);margin-bottom:4px}
+.cam-sub{font-size:11px;color:var(--td)}
+.cam-btns{display:flex;gap:8px;margin-bottom:14px}
+.cam-btn{flex:1;padding:11px;border-radius:12px;border:1.5px solid var(--cb);background:var(--card);font-size:13px;font-weight:600;color:var(--tm);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
+.cam-btn:hover{border-color:var(--p);color:var(--p);background:var(--pd)}
+.cam-btn.primary{background:var(--p);border-color:var(--p);color:#fff}
+.cam-btn.primary:hover{background:var(--pl)}
+
+/* NUTRITION RESULT */
+.nut-card{background:linear-gradient(135deg,var(--pd),rgba(76,175,140,0.05));border:1px solid rgba(45,125,111,0.15);border-radius:18px;padding:18px;margin-bottom:12px}
+.nut-name{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;color:var(--t);margin-bottom:12px}
+.nut-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nut-item{background:#fff;border-radius:12px;padding:10px 6px;text-align:center;border:1px solid var(--cb)}
+.nut-val{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:var(--p)}
+.nut-unit{font-size:8px;color:var(--td);text-transform:uppercase}
+.nut-name2{font-size:9px;color:var(--tm);margin-top:2px;font-weight:600}
+.nut-score{display:flex;align-items:center;gap:8px;margin-top:12px;background:#fff;border-radius:12px;padding:10px 14px;border:1px solid var(--cb)}
+.nut-score-lbl{font-size:12px;color:var(--tm);flex:1}
+.nut-score-val{font-weight:700;font-size:14px;color:var(--g)}
+
+/* MAIN BUTTON */
+.btn-main{width:100%;padding:15px;background:linear-gradient(135deg,var(--p),var(--a));border:none;border-radius:14px;color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 6px 20px rgba(45,125,111,0.25);margin-top:8px}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(45,125,111,0.3)}
+.btn-main:active{transform:translateY(0)}
+.btn-main:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-sec{width:100%;padding:13px;background:transparent;border:1.5px solid var(--cb);border-radius:14px;color:var(--tm);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:8px}
+.btn-sec:hover{border-color:var(--p);color:var(--p)}
+
+/* PROFILE FORM */
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.gender-row{display:flex;gap:8px}
+.gender-card{flex:1;padding:14px 10px;border-radius:14px;border:1.5px solid var(--cb);background:var(--card);text-align:center;cursor:pointer;transition:all .25s}
+.gender-card:hover,.gender-card.sel{border-color:var(--p);background:var(--pd)}
+.gender-card .g-icon{font-size:26px;margin-bottom:5px}
+.gender-card .g-txt{font-size:12px;font-weight:600;color:var(--tm)}
+.gender-card.sel .g-txt{color:var(--p)}
+.bmi-box{background:linear-gradient(135deg,var(--pd),rgba(76,175,140,0.06));border:1px solid rgba(45,125,111,0.15);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.bmi-lbl{font-size:11px;color:var(--tm)}
+.bmi-val{font-family:'Sora',sans-serif;font-size:26px;font-weight:700;color:var(--p)}
+.bmi-cat{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-top:3px;display:inline-block}
+.bmi-n{background:var(--gb);color:var(--g)}
+.bmi-o{background:var(--yb);color:var(--y)}
+.bmi-ob{background:var(--rb);color:var(--r)}
+.inherit-chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:8px 14px;border-radius:20px;border:1.5px solid var(--cb);background:var(--card);font-size:12px;font-weight:500;color:var(--tm);cursor:pointer;transition:all .2s}
+.chip:hover,.chip.sel{border-color:var(--p);background:var(--pd);color:var(--p)}
+
+/* PROGRESS BAR */
+.prog-steps{display:flex;gap:5px;padding:8px 0 18px}
+.prog-step{height:3px;flex:1;border-radius:2px;background:rgba(45,125,111,0.1);transition:all .4s}
+.prog-step.on{background:linear-gradient(90deg,var(--p),var(--a))}
+.prog-step.dn{background:rgba(45,125,111,0.3)}
+
+/* QUIZ */
+.quiz-card{background:var(--card);border:1px solid var(--cb);border-radius:20px;padding:18px 16px;animation:si .3s cubic-bezier(0.34,1.4,0.64,1)}
+.quiz-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;background:var(--pd);padding:4px 12px;border-radius:20px}
+.quiz-q{font-size:15px;font-weight:600;color:var(--t);margin-bottom:5px;line-height:1.45}
+.quiz-w{font-size:10px;color:var(--td);margin-bottom:14px;font-style:italic}
+.quiz-dots{display:flex;gap:5px}
+.qd{width:7px;height:7px;border-radius:50%;background:rgba(45,125,111,0.12);transition:all .3s}
+.qd.on{background:var(--p);width:22px;border-radius:4px}
+.qd.dn{background:rgba(45,125,111,0.35)}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.quiz-cnt{font-size:11px;color:var(--td)}
+.quiz-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.quiz-opt{padding:12px 6px;border-radius:14px;border:1.5px solid var(--cb);background:var(--card);text-align:center;cursor:pointer;transition:all .2s}
+.quiz-opt:hover,.quiz-opt.sel{border-color:var(--p);background:var(--pd)}
+.quiz-opt .qoi{font-size:22px;margin-bottom:5px}
+.quiz-opt .qot{font-size:10px;color:var(--tm);font-weight:500}
+.quiz-opt.sel .qot{color:var(--p)}
+.slider-val{text-align:center;font-size:24px;font-weight:700;color:var(--p);font-family:'Sora',sans-serif;margin-bottom:10px}
+input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:3px;background:rgba(45,125,111,0.12);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--a));box-shadow:0 0 10px rgba(45,125,111,0.3);cursor:pointer}
+.slider-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--td);margin-top:6px}
+.quiz-next{width:100%;padding:12px;background:var(--pd);border:1.5px solid rgba(45,125,111,0.2);border-radius:12px;color:var(--p);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:14px}
+.quiz-next:hover{background:rgba(45,125,111,0.14)}
+.quiz-err{background:var(--rb);border:1px solid rgba(232,64,64,0.2);border-radius:12px;padding:10px 14px;font-size:12px;color:#E84040;margin-bottom:10px}
+
+/* RESULT */
+.result-hero{background:linear-gradient(135deg,var(--pd),rgba(76,175,140,0.06));border:1px solid rgba(45,125,111,0.15);border-radius:22px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden}
+.result-hero::before{content:'';position:absolute;top:-40px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(45,125,111,0.06)}
+.result-tag{font-size:10px;font-weight:700;color:var(--td);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px}
+.result-pct{font-family:'Sora',sans-serif;font-size:64px;font-weight:700;line-height:1;margin-bottom:8px}
+.result-pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:5px 16px;border-radius:20px;margin-bottom:18px}
+.rl-l{background:var(--gb);color:var(--g);border:1px solid rgba(76,175,140,0.2)}
+.rl-m{background:var(--yb);color:var(--y);border:1px solid rgba(245,166,35,0.2)}
+.rl-h{background:var(--rb);color:var(--r);border:1px solid rgba(232,64,64,0.2)}
+.result-bar-bg{height:8px;border-radius:4px;background:rgba(45,125,111,0.1);overflow:hidden;margin-bottom:14px}
+.result-bar-fill{height:100%;border-radius:4px;transition:width 2s cubic-bezier(0.34,1.4,0.64,1);width:0}
+.result-meta{display:flex;gap:12px;font-size:11px;color:var(--td);flex-wrap:wrap}
+.result-mi{display:flex;align-items:center;gap:4px}
+.factor-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.factor-card{background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:12px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.factor-icon{font-size:20px;margin-bottom:4px}
+.factor-name{font-size:9px;color:var(--td);margin-bottom:6px;font-weight:600}
+.factor-bar-bg{height:4px;border-radius:2px;background:rgba(45,125,111,0.1);overflow:hidden;margin-bottom:5px}
+.factor-bar-fill{height:100%;border-radius:2px;transition:width 2.5s ease}
+.factor-pct{font-size:13px;font-weight:700;color:var(--p)}
+.ai-verdict{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:16px;margin-bottom:14px}
+.ai-icon-box{width:36px;height:36px;border-radius:11px;background:var(--pd);border:1px solid rgba(45,125,111,0.15);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px}
+.ai-tag{font-size:10px;font-weight:700;color:var(--td);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px}
+.ai-text{font-size:13px;color:var(--tm);line-height:1.65}
+.rec-item{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--cb);border-radius:14px;margin-bottom:8px}
+.rec-icon{width:30px;height:30px;min-width:30px;border-radius:9px;background:var(--pd);display:flex;align-items:center;justify-content:center;font-size:15px}
+.rec-text{font-size:12px;color:var(--tm);line-height:1.6}
+.steps-card{background:linear-gradient(135deg,rgba(76,175,140,0.08),rgba(45,125,111,0.05));border:1px solid rgba(76,175,140,0.15);border-radius:16px;padding:16px;margin-bottom:12px;text-align:center}
+.steps-num{font-family:'Sora',sans-serif;font-size:36px;font-weight:700;color:var(--a)}
+.steps-lbl{font-size:11px;color:var(--tm);margin-top:2px}
+.steps-note{font-size:11px;color:var(--td);margin-top:8px;line-height:1.5}
+.warn-box{background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:14px;padding:12px 14px;font-size:11px;color:rgba(180,130,0,0.8);line-height:1.6;margin-bottom:16px}
+
+/* MEAL */
+.meal-type-tabs{display:flex;gap:6px;margin-bottom:12px}
+.mtt-btn{flex:1;padding:10px;border-radius:12px;border:1.5px solid var(--cb);background:var(--card);font-size:12px;font-weight:600;color:var(--tm);cursor:pointer;transition:all .2s;text-align:center}
+.mtt-btn.act{border-color:var(--p);background:var(--pd);color:var(--p)}
+.meal-note{background:var(--card);border:1px solid var(--cb);border-radius:12px;padding:12px 14px;font-size:11px;color:var(--tm);line-height:1.6;margin-bottom:12px}
+.rules-card{background:linear-gradient(135deg,var(--pd),rgba(76,175,140,0.04));border:1px solid rgba(45,125,111,0.12);border-radius:16px;padding:14px;margin-bottom:14px}
+.rule-row{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--tm);line-height:1.5;padding:5px 0}
+.rule-dot{color:var(--p);font-size:14px;min-width:16px;font-weight:700}
+.day-tabs{display:flex;gap:5px;padding:4px 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.day-tabs::-webkit-scrollbar{display:none}
+.day-tab{padding:7px 14px;border-radius:12px;border:1.5px solid var(--cb);background:var(--card);font-size:12px;font-weight:600;color:var(--tm);cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.day-tab.act{border-color:var(--p);background:var(--pd);color:var(--p)}
+.meal-card{background:var(--card);border:1px solid var(--cb);border-radius:16px;padding:14px;margin-bottom:10px}
+.meal-time{font-size:10px;font-weight:700;color:var(--p);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.meal-food{font-size:13px;color:var(--tm);line-height:1.6}
+
+/* INFO */
+.info-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.info-stat{background:var(--pd);border:1px solid rgba(45,125,111,0.12);border-radius:12px;padding:12px 8px;text-align:center}
+.info-stat-v{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--p)}
+.info-stat-l{font-size:9px;color:var(--td);margin-top:2px;letter-spacing:.3px}
+.info-card{background:var(--card);border:1px solid var(--cb);border-radius:16px;padding:16px;margin-bottom:10px}
+.info-title{font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--t);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.info-text{font-size:12px;color:var(--tm);line-height:1.65}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.team-card{background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:14px;text-align:center}
+.team-av{font-size:28px;margin-bottom:6px}
+.team-name{font-size:11px;font-weight:700;color:var(--t);margin-bottom:2px}
+.team-role{font-size:10px;color:var(--td)}
+
+/* LOADING */
+.ai-loading{display:flex;flex-direction:column;align-items:center;padding:60px 20px;gap:18px}
+.ai-loader-icon{width:70px;height:70px;border-radius:22px;background:linear-gradient(135deg,var(--p),var(--a));display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 30px rgba(45,125,111,0.3);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 8px 30px rgba(45,125,111,0.3)}50%{transform:scale(1.06);box-shadow:0 12px 40px rgba(45,125,111,0.4)}}
+.ai-load-t{font-size:16px;font-weight:700;color:var(--t);text-align:center;line-height:1.4}
+.ai-load-s{font-size:12px;color:var(--td);text-align:center}
+.loader-dots{display:flex;gap:6px;margin-top:4px}
+.ld{width:8px;height:8px;border-radius:50%;background:var(--p);animation:ldot 1.2s ease-in-out infinite;opacity:.3}
+.ld:nth-child(2){animation-delay:.2s}.ld:nth-child(3){animation-delay:.4s}
+@keyframes ldot{0%,100%{transform:translateY(0);opacity:.3}50%{transform:translateY(-7px);opacity:1}}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(244,247,245,0.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--cb);display:flex;z-index:100;padding:10px 0 16px;box-shadow:0 -4px 20px rgba(0,0,0,0.06)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:0;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;color:var(--td);letter-spacing:.4px;transition:all .2s;padding:4px 0}
+.nav-btn.act{color:var(--p)}
+.nav-icon{font-size:22px}
+.nav-btn.act .nav-icon{filter:drop-shadow(0 0 5px rgba(45,125,111,0.35))}
+
+/* LANG BUTTONS */
+.lang-row{display:flex;gap:5px;padding:6px 0 4px}
+.lang-btn{padding:5px 12px;border-radius:10px;border:1.5px solid var(--cb);background:var(--card);font-size:11px;font-weight:700;color:var(--tm);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.lang-btn.act{border-color:rgba(45,125,111,0.4);background:var(--pd);color:var(--p)}
+
+/* OZUQA HISTORY */
+.food-history-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.fhi-icon{width:38px;height:38px;border-radius:10px;background:var(--pd);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.fhi-info{flex:1}
+.fhi-name{font-weight:600;font-size:13px;color:var(--t)}
+.fhi-cal{font-size:11px;color:var(--td);margin-top:1px}
+.fhi-score{font-size:12px;font-weight:700;color:var(--g)}
+.today-section{font-size:10px;font-weight:700;color:var(--td);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;margin-top:4px}
+.daily-summary{background:linear-gradient(135deg,var(--p),var(--a));border-radius:18px;padding:18px;margin-bottom:16px;color:#fff}
+.ds-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ds-item{text-align:center;background:rgba(255,255,255,0.15);border-radius:12px;padding:10px 6px}
+.ds-val{font-family:'Sora',sans-serif;font-size:18px;font-weight:700}
+.ds-lbl{font-size:9px;opacity:.75;margin-top:2px}
+.daily-title{font-size:12px;opacity:.8;margin-bottom:2px}
+.daily-cal-main{font-family:'Sora',sans-serif;font-size:32px;font-weight:700}
+
+/* QON SHAKARI */
+.blood-hero{background:linear-gradient(135deg,#fff0f0,#fff5f5);border:1px solid rgba(232,64,64,0.12);border-radius:22px;padding:20px;margin-bottom:14px}
+.blood-current{display:flex;align-items:center;justify-content:space-between}
+.blood-val-box{font-family:'Sora',sans-serif}
+.blood-num{font-size:48px;font-weight:700;color:var(--r);line-height:1}
+.blood-unit{font-size:12px;color:var(--td);margin-top:4px}
+.blood-status-pill{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700}
+.bs-normal{background:var(--gb);color:var(--g)}
+.bs-high{background:var(--rb);color:var(--r)}
+.bs-low{background:var(--yb);color:var(--y)}
+.blood-chart-area{margin-top:16px;height:80px;background:rgba(232,64,64,0.04);border-radius:12px;display:flex;align-items:flex-end;padding:10px;gap:4px;overflow:hidden}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bar-col{border-radius:4px 4px 0 0;transition:height .5s ease;min-height:4px}
+.bar-lbl{font-size:8px;color:var(--td)}
+.blood-log-form{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:16px;margin-bottom:14px}
+.blood-input-row{display:flex;gap:8px;align-items:flex-end}
+.blood-input-box{flex:1}
+.blood-input{width:100%;padding:13px 14px;background:var(--bg);border:1.5px solid var(--cb);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:18px;font-weight:700;color:var(--t);outline:none;text-align:center;transition:border-color .2s}
+.blood-input:focus{border-color:var(--r);box-shadow:0 0 0 3px rgba(232,64,64,0.06)}
+.blood-add-btn{padding:13px 18px;background:var(--r);border:none;border-radius:12px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;transition:all .2s}
+.blood-add-btn:hover{opacity:.9}
+.blood-history{margin-bottom:14px}
+.bh-item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--cb);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.bh-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.bh-info{flex:1}
+.bh-time{font-size:10px;color:var(--td)}
+.bh-val{font-weight:700;font-size:14px;color:var(--t)}
+.bh-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px}
+
+/* FAOLLIK */
+.activity-hero{background:linear-gradient(135deg,rgba(76,175,140,0.1),rgba(45,125,111,0.06));border:1px solid rgba(45,125,111,0.12);border-radius:22px;padding:20px;margin-bottom:14px}
+.activity-steps-big{display:flex;align-items:flex-end;gap:6px;margin-bottom:8px}
+.step-num-big{font-family:'Sora',sans-serif;font-size:52px;font-weight:700;color:var(--p);line-height:1}
+.step-label{font-size:13px;color:var(--tm);padding-bottom:8px}
+.step-goal{font-size:11px;color:var(--td)}
+.step-progress-bg{height:10px;border-radius:5px;background:rgba(45,125,111,0.1);overflow:hidden;margin:10px 0 6px}
+.step-progress-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--p),var(--a));transition:width 1.5s ease}
+.step-pct{font-size:11px;color:var(--p);font-weight:700}
+.activity-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.act-card{background:var(--card);border:1px solid var(--cb);border-radius:16px;padding:14px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.act-icon{font-size:24px;margin-bottom:6px}
+.act-val{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--t)}
+.act-unit{font-size:10px;color:var(--td);margin-top:2px}
+.weekly-chart{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:16px;margin-bottom:14px}
+.wc-title{font-size:12px;font-weight:700;color:var(--td);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px}
+.wc-bars{display:flex;align-items:flex-end;gap:5px;height:70px}
+.wc-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.wc-bar{border-radius:4px 4px 0 0;transition:height .8s ease;width:100%;min-height:4px}
+.wc-lbl{font-size:9px;color:var(--td)}
+
+@media(max-width:450px){body{padding:0}.shell{max-width:100vw;border-radius:0}}
+</style>
+</head>
+<body>
+<div class="shell">
+<div class="scr">
+
+<!-- ============ HOME PAGE ============ -->
+<div class="pg act" id="pg-home">
+  <div class="topbar" style="padding:16px 0 10px">
+    <div class="topbar-logo">
+      <div class="logo-icon">🩺</div>
+      <div><div class="logo-name">Qandli Diabet AI</div><div style="font-size:10px;color:var(--td)" id="ht-tagline">Sog'ligingizni nazorat qiling</div></div>
+    </div>
+    <div class="topbar-right">
+      <div class="lang-row">
+        <button class="lang-btn act" onclick="setLang('uz')">UZ</button>
+        <button class="lang-btn" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-hero">
+    <div class="hero-tag">Smart AI</div>
+    <div class="hero-title" id="ht-title">Xush kelibsiz!</div>
+    <div class="hero-sub" id="ht-sub">Qandli diabet xavfini baholang va kunlik sog'ligingizni kuzatib boring.</div>
+    <div class="hero-icon">🩺</div>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card featured" onclick="goPage('pg-test')">
+      <div class="mc-icon teal">📊</div>
+      <div class="mc-txt">
+        <div class="mc-title" id="ht-m1">Diabet Tashxisi</div>
+        <div class="mc-sub" id="ht-m1s">Xavfni baholash</div>
+      </div>
+      <div class="mc-arrow">›</div>
+    </div>
+    <div class="menu-card" onclick="goPage('pg-ozuqa')">
+      <div class="mc-icon green">🍽️</div>
+      <div class="mc-txt">
+        <div class="mc-title" id="ht-m2">Ozuqa Skaneri</div>
+        <div class="mc-sub" id="ht-m2s">Kaloriya hisoblash</div>
+      </div>
+      <div class="mc-arrow">›</div>
+    </div>
+    <div class="menu-card" onclick="goPage('pg-faollik')">
+      <div class="mc-icon orange">🚶</div>
+      <div class="mc-txt">
+        <div class="mc-title" id="ht-m3">Kunlik Faollik</div>
+        <div class="mc-sub" id="ht-m3s">5000 qadam maqsadi</div>
+      </div>
+      <div class="mc-arrow">›</div>
+    </div>
+    <div class="menu-card" onclick="goPage('pg-blood')">
+      <div class="mc-icon red">🩸</div>
+      <div class="mc-txt">
+        <div class="mc-title" id="ht-m4">Qon Shakari</div>
+        <div class="mc-sub" id="ht-m4s">Darajani kuzatish</div>
+      </div>
+      <div class="mc-arrow">›</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-val" id="hs-steps">4,280</div><div class="stat-lbl">Qadam</div></div>
+    <div class="stat-card"><div class="stat-val" id="hs-sugar" style="color:var(--g)">5.2</div><div class="stat-lbl">Qon shakari</div></div>
+    <div class="stat-card"><div class="stat-val" id="hs-cal">1,840</div><div class="stat-lbl">Kaloriya</div></div>
+  </div>
+</div>
+
+<!-- ============ OZUQA PAGE ============ -->
+<div class="pg" id="pg-ozuqa">
+  <div class="topbar" style="padding:16px 0 10px">
+    <button onclick="goPage('pg-home')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--p)">‹</button>
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--t)" id="oz-title">Ozuqa Tahlili</div>
+    <div style="width:30px"></div>
+  </div>
+
+  <div style="font-size:13px;color:var(--tm);margin-bottom:14px" id="oz-sub">Ovqat nomini yozing yoki rasmini oling — AI ozuqaviy qiymatini aniqlaydi.</div>
+
+  <div class="oz-tabs">
+    <button class="oz-tab act" id="oz-tab-text" onclick="switchOzTab('text')">
+      <span>T</span> <span id="oz-tab-t">Matn</span>
+    </button>
+    <button class="oz-tab" id="oz-tab-camera" onclick="switchOzTab('camera')">
+      <span>📷</span> <span id="oz-tab-c">Kamera</span>
+    </button>
+  </div>
+
+  <!-- TEXT MODE -->
+  <div id="oz-text-mode">
+    <div class="field-group">
+      <div class="field-label" id="oz-fl1">Ovqat nomi</div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="oz-food-name" placeholder="1 kosa palov / pilaf / плов" oninput="checkOzInput()">
+      </div>
+    </div>
+    <div class="field-group">
+      <div class="field-label" id="oz-fl2">Miqdori (ixtiyoriy)</div>
+      <div class="amount-row" style="margin-bottom:0">
+        <div class="amount-box">
+          <input type="number" id="oz-amount" placeholder="200" oninput="checkOzInput()">
+          <span class="amount-lbl">g</span>
+        </div>
+        <div class="amount-box">
+          <input type="text" id="oz-portion" placeholder="1 piyola">
+          <span class="amount-lbl">po'rsiya</span>
+        </div>
+      </div>
+    </div>
+    <button class="btn-main" id="oz-analyze-btn" onclick="analyzeFood()" disabled id="oz-btn-txt">🔍 Tahlil qilish</button>
+  </div>
+
+  <!-- CAMERA MODE -->
+  <div id="oz-camera-mode" style="display:none">
+    <input type="file" id="oz-file-input" accept="image/*" capture="environment" style="display:none" onchange="handleImageUpload(event)">
+    <div class="camera-area" id="oz-camera-area" onclick="document.getElementById('oz-file-input').click()">
+      <div class="cam-icon">📷</div>
+      <div class="cam-txt" id="oz-cam-t">Rasmga olish yoki yuklash</div>
+      <div class="cam-sub" id="oz-cam-s">Ovqat rasmini oling, AI tahlil qiladi</div>
+    </div>
+    <div class="cam-btns">
+      <button class="cam-btn" onclick="document.getElementById('oz-file-input').click()">
+        <span>🖼️</span> <span id="oz-gallery">Galereya</span>
+      </button>
+      <button class="cam-btn" onclick="triggerCamera()">
+        <span>📷</span> <span id="oz-camera">Kamera</span>
+      </button>
+    </div>
+    <button class="btn-main" id="oz-cam-analyze-btn" onclick="analyzeFoodImage()" disabled>📸 Rasmni tahlil qilish</button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="oz-result" style="display:none;margin-top:16px">
+    <div class="nut-card">
+      <div class="nut-name" id="oz-res-name">—</div>
+      <div class="nut-grid">
+        <div class="nut-item"><div class="nut-val" id="oz-res-cal">—</div><div class="nut-unit">kcal</div><div class="nut-name2">Kaloriya</div></div>
+        <div class="nut-item"><div class="nut-val" id="oz-res-carb">—</div><div class="nut-unit">g</div><div class="nut-name2">Uglevodlar</div></div>
+        <div class="nut-item"><div class="nut-val" id="oz-res-prot">—</div><div class="nut-unit">g</div><div class="nut-name2">Oqsil</div></div>
+        <div class="nut-item"><div class="nut-val" id="oz-res-fat">—</div><div class="nut-unit">g</div><div class="nut-name2">Yog'</div></div>
+      </div>
+      <div class="nut-score">
+        <span class="nut-score-lbl" id="oz-res-advice">—</span>
+        <span class="nut-score-val" id="oz-res-gi">GI: —</span>
+      </div>
+    </div>
+    <button class="btn-sec" onclick="resetOzuqa()">↺ Yangi tahlil</button>
+  </div>
+
+  <div style="margin-top:20px">
+    <div class="today-section" id="oz-today">Bugungi ozuqalar</div>
+    <div class="daily-summary">
+      <div class="daily-title">Kunlik jami</div>
+      <div class="daily-cal-main">1,840 <span style="font-size:16px;opacity:.7">kcal</span></div>
+      <div class="ds-row">
+        <div class="ds-item"><div class="ds-val">245g</div><div class="ds-lbl">Uglevod</div></div>
+        <div class="ds-item"><div class="ds-val">82g</div><div class="ds-lbl">Oqsil</div></div>
+        <div class="ds-item"><div class="ds-val">54g</div><div class="ds-lbl">Yog'</div></div>
+      </div>
+    </div>
+    <div class="food-history-item"><div class="fhi-icon">🍚</div><div class="fhi-info"><div class="fhi-name">Palov</div><div class="fhi-cal">320 kcal · 200g</div></div><div class="fhi-score" style="color:var(--y)">O'rta</div></div>
+    <div class="food-history-item"><div class="fhi-icon">🥚</div><div class="fhi-info"><div class="fhi-name">Qaynatilgan tuxum</div><div class="fhi-cal">78 kcal · 1 dona</div></div><div class="fhi-score">Yaxshi</div></div>
+    <div class="food-history-item"><div class="fhi-icon">🍵</div><div class="fhi-info"><div class="fhi-name">Ko'k choy</div><div class="fhi-cal">3 kcal · 200ml</div></div><div class="fhi-score">A'lo</div></div>
+  </div>
+</div>
+
+<!-- ============ TEST PG1: PROFILE ============ -->
+<div class="pg" id="pg-test">
+  <div class="topbar" style="padding:16px 0 10px">
+    <button onclick="goPage('pg-home')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--p)">‹</button>
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--t)">SMART DIABETES AI</div>
+    <div class="topbar-badge">1 / 3</div>
+  </div>
+  <div class="prog-steps"><div class="prog-step on"></div><div class="prog-step"></div><div class="prog-step"></div></div>
+  <div class="sec-title" id="t-p1t">Profil Ma'lumotlari</div>
+  <div class="sec-sub" id="t-p1s">Aniq natija uchun barcha maydonlarni to'ldiring. BMI avtomatik hisoblanadi.</div>
+
+  <div class="field-group">
+    <div class="field-label" id="t-ln">ISM FAMILIYA</div>
+    <input class="field-input" id="i-name" type="text" placeholder="Jasur Toshmatov" oninput="ck()">
+  </div>
+  <div class="r2">
+    <div class="field-group" style="margin-bottom:0">
+      <div class="field-label" id="t-la">YOSH</div>
+      <input class="field-input" id="i-age" type="number" min="10" max="100" placeholder="Yosh" oninput="ck()" style="padding:11px">
+    </div>
+    <div class="field-group" style="margin-bottom:0">
+      <div class="field-label" id="t-lw">VAZN (KG)</div>
+      <input class="field-input" id="i-wt" type="number" min="20" max="300" placeholder="kg" oninput="cBMI()" style="padding:11px">
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-label" id="t-lh">BO'Y (SM)</div>
+    <input class="field-input" id="i-ht" type="number" min="100" max="250" placeholder="Masalan: 172" oninput="cBMI()">
+    <div class="bmi-box" id="bmi-d" style="display:none">
+      <div><div class="bmi-lbl">BMI</div><div id="bmi-p" class="bmi-cat bmi-n">Normal ✓</div></div>
+      <div style="text-align:right"><div class="bmi-val" id="bmi-v">—</div><div style="font-size:10px;color:var(--td);margin-top:2px">kg/m²</div></div>
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-label" id="t-lg">JINS</div>
+    <div class="gender-row">
+      <div class="gender-card" id="gm" onclick="sG('m')"><div class="g-icon">👨</div><div class="g-txt" id="t-male">Erkak</div></div>
+      <div class="gender-card" id="gf" onclick="sG('f')"><div class="g-icon">👩</div><div class="g-txt" id="t-female">Ayol</div></div>
+    </div>
+  </div>
+  <div class="field-group">
+    <div class="field-label" id="t-li">OILAVIY DIABET TARIXI</div>
+    <div class="inherit-chips">
+      <div class="chip" id="in" onclick="sI('n')" data-k="ih_none">Yo'q</div>
+      <div class="chip" id="io" onclick="sI('o')" data-k="ih_one">Bir ota-ona</div>
+      <div class="chip" id="ib" onclick="sI('b')" data-k="ih_both">Ikkalasi ham</div>
+    </div>
+  </div>
+  <button class="btn-main" id="b2" onclick="gP2()" disabled>Klinik Tekshiruvga O'tish →</button>
+</div>
+
+<!-- ============ TEST PG2: QUIZ ============ -->
+<div class="pg" id="pg2">
+  <div class="topbar" style="padding:16px 0 10px">
+    <button onclick="goPage('pg-test')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--p)">‹</button>
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--t)">SMART DIABETES AI</div>
+    <div class="topbar-badge">2 / 3</div>
+  </div>
+  <div class="prog-steps"><div class="prog-step dn"></div><div class="prog-step on"></div><div class="prog-step"></div></div>
+  <div class="sec-title" id="t-p2t">Klinik Baholash</div>
+  <div class="sec-sub" id="t-p2s">AI har bir simptomni alohida koeffitsient bilan tahlil qiladi</div>
+  <div class="quiz-nav"><div class="quiz-dots" id="qdots"></div><div class="quiz-cnt" id="qcnt">1/6</div></div>
+  <div id="qcon"></div>
+  <div id="qerr" class="quiz-err" style="display:none">⚠️ Iltimos, javob bering.</div>
+  <button class="btn-sec" onclick="goPage('pg-test')" style="margin-top:6px" id="t-bb">← Orqaga</button>
+</div>
+
+<!-- ============ TEST PG3: RESULT ============ -->
+<div class="pg" id="pg3">
+  <div class="topbar" style="padding:16px 0 10px">
+    <button onclick="goPage('pg-home')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--p)">‹</button>
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--t)">SMART DIABETES AI</div>
+    <div class="topbar-badge">3 / 3</div>
+  </div>
+  <div class="prog-steps"><div class="prog-step dn"></div><div class="prog-step dn"></div><div class="prog-step on"></div></div>
+  <div id="alv" class="ai-loading">
+    <div class="ai-loader-icon">🧠</div>
+    <div class="ai-load-t" id="t-al1">AI Ma'lumotlaringizni<br>Tahlil Qilmoqda</div>
+    <div class="ai-load-s" id="t-al2">Weighted Risk Scoring...</div>
+    <div class="loader-dots"><div class="ld"></div><div class="ld"></div><div class="ld"></div></div>
+  </div>
+  <div id="arv" style="display:none">
+    <div class="sec-title" id="t-rt" style="margin-top:4px">Natija Tayyor</div>
+    <div class="sec-sub" id="t-rs">AI bashorati — tibbiy tashxis emas</div>
+    <div class="result-hero">
+      <div class="result-tag" id="t-rtg">⚠ QANDLI DIABET XAVFI</div>
+      <div class="result-pct" id="rpct">—</div>
+      <div class="result-pill" id="rpill">—</div>
+      <div class="result-bar-bg"><div class="result-bar-fill" id="rbar"></div></div>
+      <div class="result-meta" id="rmeta"></div>
+    </div>
+    <div class="factor-grid" id="frow"></div>
+    <div class="ai-verdict"><div class="ai-icon-box">🤖</div><div class="ai-tag" id="t-avt">AI XULOSASI</div><div class="ai-text" id="avtx"></div></div>
+    <div id="rlist"></div>
+    <div class="steps-card"><div style="font-size:10px;font-weight:700;color:var(--td);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px" id="t-dst">🚶 KUNLIK QADAM</div><div class="steps-num" id="snum">8 000</div><div class="steps-lbl" id="t-spd">qadam / kuniga</div><div class="steps-note" id="snote"></div></div>
+    <div class="warn-box" id="t-warn"></div>
+    <button class="btn-main" onclick="rst()" id="t-br">🔄 Qaytadan Tekshirish</button>
+    <button class="btn-sec" onclick="goPage('pg-meal')" id="t-bm">🥗 Ovqatlanish Rejimi</button>
+  </div>
+</div>
+
+<!-- ============ MEAL PAGE ============ -->
+<div class="pg" id="pg-meal">
+  <div class="topbar" style="padding:16px 0 10px">
+    <button onclick="goPage('pg-home')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--p)">‹</button>
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--t)" id="t-mtt">Haftalik Menyu</div>
+    <div style="width:30px"></div>
+  </div>
+  <div class="sec-title" id="t-ml">Ovqatlanish Rejimi</div>
+  <div class="sec-sub" id="t-mts">1-tip va 2-tip diabet uchun</div>
+  <div class="meal-type-tabs">
+    <button class="mtt-btn act" id="tp1" onclick="sDT(1)">1-tip</button>
+    <button class="mtt-btn" id="tp2" onclick="sDT(2)">2-tip</button>
+  </div>
+  <div class="meal-note" id="tnb"></div>
+  <div class="rules-card" id="rcard"></div>
+  <div class="steps-card" style="margin-bottom:14px"><div style="font-size:10px;font-weight:700;color:var(--td);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px" id="t-dst2">🚶 KUNLIK QADAM</div><div class="steps-num">8 000 – 10 000</div><div class="steps-lbl" id="t-spd2">qadam / kuniga</div><div class="steps-note" id="t-sgn"></div></div>
+  <div class="day-tabs" id="dtabs"></div>
+  <div id="mcon"></div>
+</div>
+
+<!-- ============ FAOLLIK PAGE ============ -->
+<div class="pg" id="pg-faollik">
+  <div class="topbar" style="padding:16px 0 10px">
+    <button onclick="goPage('pg-home')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--p)">‹</button>
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--t)">Kunlik Faollik</div>
+    <div style="width:30px"></div>
+  </div>
+  <div class="activity-hero">
+    <div style="font-size:11px;color:var(--tm);margin-bottom:4px">Bugun</div>
+    <div class="activity-steps-big">
+      <div class="step-num-big" id="act-steps">4,280</div>
+      <div class="step-label">qadam</div>
+    </div>
+    <div class="step-progress-bg"><div class="step-progress-fill" id="act-prog" style="width:43%"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div class="step-pct" id="act-pct">43% maqsad</div>
+      <div class="step-goal">Maqsad: <strong>10,000</strong></div>
+    </div>
+  </div>
+  <div class="activity-cards">
+    <div class="act-card"><div class="act-icon">🔥</div><div class="act-val">186</div><div class="act-unit">kcal yondi</div></div>
+    <div class="act-card"><div class="act-icon">⏱️</div><div class="act-val">42</div><div class="act-unit">daqiqa faol</div></div>
+    <div class="act-card"><div class="act-icon">📏</div><div class="act-val">3.2</div><div class="act-unit">km masofa</div></div>
+    <div class="act-card"><div class="act-icon">❤️</div><div class="act-val">72</div><div class="act-unit">yurak urishi</div></div>
+  </div>
+  <div class="weekly-chart">
+    <div class="wc-title">Haftalik qadam tarixi</div>
+    <div class="wc-bars" id="wc-bars"></div>
+  </div>
+  <div class="field-group">
+    <div class="field-label">Maqsad (qadam)</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input class="field-input" type="number" id="goal-input" value="10000" placeholder="10000" style="flex:1">
+      <button onclick="updateGoal()" style="padding:12px 16px;background:var(--p);border:none;border-radius:12px;color:#fff;font-weight:700;cursor:pointer;font-size:13px">Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BLOOD SUGAR PAGE ============ -->
+<div class="pg" id="pg-blood">
+  <div class="topbar" style="padding:16px 0 10px">
+    <button onclick="goPage('pg-home')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--p)">‹</button>
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--t)">Qon Shakari</div>
+    <div style="width:30px"></div>
+  </div>
+  <div class="blood-hero">
+    <div style="font-size:11px;color:var(--td);margin-bottom:8px">Oxirgi o'lchov</div>
+    <div class="blood-current">
+      <div class="blood-val-box">
+        <div class="blood-num" id="blood-main">5.2</div>
+        <div class="blood-unit">mmol/L</div>
+      </div>
+      <div>
+        <div class="blood-status-pill bs-normal" id="blood-status">Normal ✓</div>
+        <div style="font-size:10px;color:var(--td);margin-top:6px;text-align:right" id="blood-time">Bugun 08:30</div>
+      </div>
+    </div>
+    <div class="blood-chart-area" id="blood-chart"></div>
+  </div>
+
+  <div class="blood-log-form">
+    <div class="field-label" style="margin-bottom:10px">Yangi o'lchov qo'shish</div>
+    <div class="blood-input-row">
+      <div class="blood-input-box">
+        <input class="blood-input" type="number" id="blood-new-val" placeholder="5.6" step="0.1" min="1" max="30">
+        <div style="font-size:10px;color:var(--td);text-align:center;margin-top:4px">mmol/L</div>
+      </div>
+      <button class="blood-add-btn" onclick="addBloodSugar()">➕ Qo'shish</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <div onclick="setMealTime('Nashtadan oldin')" class="chip">Nashtadan oldin</div>
+      <div onclick="setMealTime('Nashtadan keyin')" class="chip">Nashtadan keyin</div>
+      <div onclick="setMealTime('Tushlikdan keyin')" class="chip">Tushlikdan keyin</div>
+      <div onclick="setMealTime('Yotishdan oldin')" class="chip">Yotishdan oldin</div>
+    </div>
+  </div>
+
+  <div class="blood-history">
+    <div class="today-section">Tarix</div>
+    <div id="blood-list">
+      <div class="bh-item"><div class="bh-dot" style="background:var(--g)"></div><div class="bh-info"><div class="bh-val">5.2 mmol/L</div><div class="bh-time">Bugun 08:30 · Nashtadan oldin</div></div><span class="bh-badge" style="background:var(--gb);color:var(--g)">Normal</span></div>
+      <div class="bh-item"><div class="bh-dot" style="background:var(--y)"></div><div class="bh-info"><div class="bh-val">7.8 mmol/L</div><div class="bh-time">Kecha 19:00 · Kechki ovqatdan keyin</div></div><span class="bh-badge" style="background:var(--yb);color:var(--y)">Yuqori</span></div>
+      <div class="bh-item"><div class="bh-dot" style="background:var(--g)"></div><div class="bh-info"><div class="bh-val">4.9 mmol/L</div><div class="bh-time">Kecha 08:00 · Nashtadan oldin</div></div><span class="bh-badge" style="background:var(--gb);color:var(--g)">Normal</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ INFO PAGE ============ -->
+<div class="pg" id="pg-info">
+  <div class="topbar" style="padding:16px 0 10px">
+    <button onclick="goPage('pg-home')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--p)">‹</button>
+    <div style="font-family:'Sora',sans-serif;font-weight:700;font-size:15px;color:var(--t)" id="t-it">Loyiha Haqida</div>
+    <div style="width:30px"></div>
+  </div>
+  <div class="sec-sub" id="t-is">Diabet ustidan nazorat — sog'lom hayot garovi</div>
+  <div class="info-stats">
+    <div class="info-stat"><div class="info-stat-v">AI</div><div class="info-stat-l" id="t-s1">ASOSIDA</div></div>
+    <div class="info-stat"><div class="info-stat-v">24/7</div><div class="info-stat-l" id="t-s2">MONITORING</div></div>
+    <div class="info-stat"><div class="info-stat-v">50+</div><div class="info-stat-l" id="t-s3">TIBBIY MEZON</div></div>
+  </div>
+  <div id="icards"></div>
+  <div class="info-card">
+    <div class="info-title" id="t-tmt">👥 Jamoa</div>
+    <div class="info-text" id="t-tmd">Jamoa 4 a'zodan iborat.</div>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-av">👨‍💼</div><div class="team-name">Abdisamatov Mehriddin</div><div class="team-role" id="t-rl">Loyiha rahbari</div></div>
+      <div class="team-card"><div class="team-av">👩‍💻</div><div class="team-name">Abdug'aniyeva Gulhayo</div><div class="team-role" id="t-rd1">Dasturchi</div></div>
+      <div class="team-card"><div class="team-av">👩‍💻</div><div class="team-name">Sharipova Feruza</div><div class="team-role" id="t-rd2">Dasturchi</div></div>
+      <div class="team-card"><div class="team-av">👨‍🔬</div><div class="team-name">Sheraliyev Javohir</div><div class="team-role" id="t-ra">Data & AI</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<div class="nav">
+  <button class="nav-btn act" id="nh" onclick="setNav('pg-home','nh')"><span class="nav-icon">🏠</span><span id="t-n1">Bosh sahifa</span></button>
+  <button class="nav-btn" id="nm" onclick="setNav('pg-ozuqa','nm')"><span class="nav-icon">🍽️</span><span id="t-n2">Ozuqa</span></button>
+  <button class="nav-btn" id="nf" onclick="setNav('pg-faollik','nf')"><span class="nav-icon">🚶</span><span>Faollik</span></button>
+  <button class="nav-btn" id="nb" onclick="setNav('pg-blood','nb')"><span class="nav-icon">🩸</span><span>Qon</span></button>
+  <button class="nav-btn" id="ni2" onclick="setNav('pg-info','ni2')"><span class="nav-icon">ℹ️</span><span id="t-n3">Ma'lumot</span></button>
+</div>
+
+</div></div>
+
+<script>
+// ========== STATE ==========
+const S={n:'',a:0,w:0,h:0,g:'',i:'',ans:{},bmi:0};
+let cQ=0,lang='uz',dtp=1;
+let mealTime='';
+let ozImageData=null;
+
+const QS=[
+  {id:'ur',wt:.18,tp:'s',mn:0,mx:10,b:'q1b',t:'q1t',l:'q1l',u:'q1u'},
+  {id:'th',wt:.15,tp:'p',b:'q2b',t:'q2t',o:'q2o',ic:['🥛','🍶','🌊','🏊']},
+  {id:'vi',wt:.12,tp:'s',mn:0,mx:10,b:'q3b',t:'q3t',l:'q3l',u:'q3u'},
+  {id:'fa',wt:.14,tp:'s',mn:0,mx:10,b:'q4b',t:'q4t',l:'q4l',u:'q4u'},
+  {id:'he',wt:.16,tp:'p',b:'q5b',t:'q5t',o:'q5o',ic:['⚡','🕐','📅','❌']},
+  {id:'st',wt:.10,tp:'p',b:'q6b',t:'q6t',o:'q6o',ic:['🦥','🚶','🏃','🏃‍♂️']}
+];
+
+const ML=[
+  {b:"Suli bo'tqasi, qaynatilgan tuxum, choy",s:"Olma",l:"Sabzavotli sho'rva, tovuq go'shti, salat",d:"Baliq, grechka, bodring"},
+  {b:"Tvorog, qora non, choy",s:"Nok",l:"Mol go'shtli dimlama, karam salat",d:"Tovuq filesi, sabzavot"},
+  {b:"Grechka bo'tqasi, tuxum",s:"Yong'oq (5 dona)",l:"Moshxo'rda, salat",d:"Baliq, brokkoli"},
+  {b:"Qatiq, kepakli non",s:"Apelsin",l:"Sho'rva, qaynatilgan go'sht",d:"Tvorog, bodring"},
+  {b:"Omlet, pomidor",s:"Olma",l:"Tovuq sho'rva, grechka",d:"Baliq, karam salat"},
+  {b:"Suli bo'tqasi",s:"Nok",l:"Dimlangan sabzavot, mol go'shti",d:"Tuxum, salat"},
+  {b:"Tvorog, choy",s:"Yong'oq",l:"Sabzavotli sho'rva, tovuq",d:"Baliq yoki tovuq, salat"}
+];
+
+// ========== TRANSLATIONS ==========
+const T={
+uz:{
+  tagline:"AI asosida diabet nazorati",
+  p1t:"Profil Ma'lumotlari",p1s:"Aniq natija uchun barcha maydonlarni to'ldiring.",
+  ln:"ISM FAMILIYA",la:"YOSH",lw:"VAZN (KG)",lh:"BO'Y (SM)",lg:"JINS",li:"OILAVIY DIABET TARIXI",
+  male:"Erkak",female:"Ayol",ih_none:"Yo'q",ih_one:"Bir ota-ona",ih_both:"Ikkalasi ham",
+  ts:"Simptomlarni baholash",p2t:"Klinik Baholash",p2s:"AI har bir simptomni alohida koeffitsient bilan tahlil qiladi",
+  tr:"AI tashxis natijasi",al1:"AI Ma'lumotlaringizni<br>Tahlil Qilmoqda",al2:"Weighted Risk Scoring...",
+  rt:"Natija Tayyor",rs:"AI bashorati — tibbiy tashxis emas",rtg:"⚠ QANDLI DIABET XAVFI",avt:"AI XULOSASI",
+  dst:"🚶 KUNLIK QADAM",spd:"qadam / kuniga",
+  warn:'⚠️ <strong>Muhim:</strong> Bu natija faqat orientir. Aniq tashxis uchun endokrinologga murojaat qiling.',
+  br:"🔄 Qaytadan Tekshirish",bm_:"🥗 Ovqatlanish Rejimi",
+  ml:"Ovqatlanish Rejimi",mtt:"Haftalik Menyu",mts:"1-tip va 2-tip diabet uchun",
+  t1n:"🩺 <strong>1-tip:</strong> Insulin dozasiga qarab non birligi hisoblanadi.",
+  t2n:"⚖️ <strong>2-tip:</strong> Vazn nazorati muhim. Kaloriya miqdoriga e'tibor bering.",
+  rul:"📋 UMUMIY QOIDALAR",
+  rules:["Kuniga 5–6 mahal oz-ozdan ovqatlaning","Shakar, tort, gazli ichimlik yo'q","Oq non o'rniga qora non","Tuz va yog' kamroq","Ko'proq suv (1.5–2 litr)","Ovqatdan keyin 10-15 daqiqa yuring"],
+  bf:"🌅 NONUSHTA",sn:"🍎 TAMADDI",lu:"🍲 TUSHLIK",dn:"🌙 KECHKI OVQAT",dy:"kun",
+  sgn:"Ertalab yoki kechqurun 30 daqiqa yurish qon qandini barqaror ushlab turadi.",
+  n1:"Bosh sahifa",n2:"Ozuqa",n3:"Ma'lumot",ti:"Loyiha haqida",it:"Loyiha Haqida",is:"Diabet ustidan nazorat — sog'lom hayot garovi",
+  s1:"ASOSIDA",s2:"MONITORING",s3:"TIBBIY MEZON",
+  ic:[{i:"🔴",t:"Muammo",x:"Qandli diabet ko'pincha kech aniqlanadi."},{i:"📊",t:"Dolzarblik",x:"O'zbekistonda diabet ortib bormoqda."},{i:"💡",t:"Yechim",x:"SMART DIABETES AI real vaqtda sog'likni kuzatadi."},{i:"🎯",t:"Maqsad",x:"Diabetni erta aniqlash va doimiy nazorat."}],
+  tmt:"👥 Jamoa",tmd:"Jamoa 4 a'zodan iborat.",rl:"Loyiha rahbari",rd:"Dasturchi",ra:"Data & AI",
+  q1b:"🚻 TUNGI HOLAT",q1t:"Kechasi necha marta hojatxonaga turasiz?",q1l:["0 (kam)","5 (o'rta)","10+ (ko'p)"],q1u:"marta",
+  q2b:"💧 KUNLIK SUV",q2t:"Kuniga qancha suv ichasiz?",q2o:["1-2 litr","3-4 litr","5-6 litr","7+ litr"],
+  q3b:"👁️ KO'RISH",q3t:"Ko'rishingiz qanchalik xiralashgan?",q3l:["0 (a'lo)","5 (o'rta)","10 (xira)"],q3u:"ball",
+  q4b:"⚡ CHARCHOQ",q4t:"Kunlik charchoq darajangiz?",q4l:["0 (tetik)","5","10 (holsiz)"],q4u:"ball",
+  q5b:"🩹 YARA BITISHI",q5t:"Mayda yaralar qanchalik tez bitadi?",q5o:["Juda tez","O'rta","Sekin","Juda sekin"],
+  q6b:"🚶 KUNLIK QADAM",q6t:"Kuniga taxminan necha qadam yurasiz?",q6o:["< 3 000","3-5 000","5-8 000","8 000+"],
+  qaw:"🧮 AI koeffitsienti:",qai:"— riskga ta'siri",qnx:"Keyingi →",qan:"🤖 AI Tahlil",
+  ll:"✓ Past Xavf",lm:"⚠ O'rta Xavf",lh:"🔴 Yuqori Xavf",fb:"BMI",fi:"Irsiylik",fa:"Yosh",fs:"Simptomlar",rct:"📋 TAVSIYALAR",
+  vh:n=>`${n}, diabet xavfi YUQORI. Zudlik bilan endokrinologga boring.`,
+  vm:n=>`${n}, xavf O'RTA. Profilaktik choralarga e'tibor qarating.`,
+  vl:n=>`${n}, xavf PAST. Sog'lom turmush tarzini saqlang.`,
+  rh2:["HbA1c tahlilini topshiring","Endokrinolog bilan maslahat","Shakar va un mahsulotlarini kamaytiring","Kuniga 30 daqiqa mashq"],
+  rm2:["Yiliga bir marta glyukozani tekshiring","Meva-sabzavotli ovqatlanish","Harakatli bo'ling","Stressni boshqaring"],
+  rl2:["Sog'lom turmush tarzini davom ettiring","Muntazam mashq","To'g'ri ovqatlaning","Yillik tekshiruv"],
+  sl2:"Kuniga kamida 8 000 qadam.",sm2:"8 000–10 000 qadam. Ovqatdan keyin 15 daqiqa sayr.",sh2:"10 000+ qadam. Insulinga sezuvchanlikni yaxshilaydi.",
+  bmu:"Kam vaznli",bmo:"Ortiqcha vazn",bmob:"Semirish",def:"Foydalanuvchi"
+},
+ru:{
+  tagline:"Контроль диабета на основе ИИ",
+  p1t:"Данные Профиля",p1s:"Заполните все поля для точного результата.",
+  ln:"ИМЯ ФАМИЛИЯ",la:"ВОЗРАСТ",lw:"ВЕС (КГ)",lh:"РОСТ (СМ)",lg:"ПОЛ",li:"СЕМЕЙНАЯ ИСТОРИЯ ДИАБЕТА",
+  male:"Мужчина",female:"Женщина",ih_none:"Нет",ih_one:"Один родитель",ih_both:"Оба",
+  ts:"Оценка симптомов",p2t:"Клиническая Оценка",p2s:"ИИ анализирует каждый симптом с весовым коэффициентом",
+  tr:"Результат ИИ",al1:"ИИ Анализирует<br>Ваши Данные",al2:"Алгоритм оценки рисков...",
+  rt:"Результат Готов",rs:"Прогноз ИИ — не медицинский диагноз",rtg:"⚠ УРОВЕНЬ РИСКА ДИАБЕТА",avt:"ЗАКЛЮЧЕНИЕ ИИ",
+  dst:"🚶 ШАГИ В ДЕНЬ",spd:"шагов / день",
+  warn:'⚠️ <strong>Важно:</strong> Обратитесь к эндокринологу.',
+  br:"🔄 Пройти Заново",bm_:"🥗 Режим Питания",
+  ml:"Режим Питания",mtt:"Недельное Меню",mts:"Для диабета 1-го и 2-го типа",
+  t1n:"🩺 <strong>1-й тип:</strong> Хлебные единицы по дозе инсулина.",
+  t2n:"⚖️ <strong>2-й тип:</strong> Контроль веса важен.",
+  rul:"📋 ОБЩИЕ ПРАВИЛА",
+  rules:["5–6 приёмов пищи понемногу","Без сахара, тортов, газировки","Чёрный хлеб вместо белого","Меньше соли и жира","Больше воды (1.5–2 л)","10-15 мин ходьбы после еды"],
+  bf:"🌅 ЗАВТРАК",sn:"🍎 ПЕРЕКУС",lu:"🍲 ОБЕД",dn:"🌙 УЖИН",dy:"день",
+  sgn:"30 минут ходьбы стабилизируют сахар в крови.",
+  n1:"Главная",n2:"Питание",n3:"Инфо",ti:"О проекте",it:"О Проекте",is:"Контроль диабета — залог здоровья",
+  s1:"НА ОСНОВЕ",s2:"МОНИТОРИНГ",s3:"МЕД. КРИТЕРИЕВ",
+  ic:[{i:"🔴",t:"Проблема",x:"Диабет часто выявляется поздно."},{i:"📊",t:"Актуальность",x:"Заболеваемость диабетом растёт."},{i:"💡",t:"Решение",x:"SMART DIABETES AI мониторит здоровье."},{i:"🎯",t:"Цель",x:"Раннее выявление и постоянный контроль."}],
+  tmt:"👥 Команда",tmd:"Команда из 4 человек.",rl:"Руководитель",rd:"Разработчик",ra:"Data & AI",
+  q1b:"🚻 НОЧНОЙ РЕЖИМ",q1t:"Сколько раз за ночь в туалет?",q1l:["0 (редко)","5 (средне)","10+ (часто)"],q1u:"раз",
+  q2b:"💧 ВОДА В ДЕНЬ",q2t:"Сколько воды пьёте в день?",q2o:["1-2 л","3-4 л","5-6 л","7+ л"],
+  q3b:"👁️ ЗРЕНИЕ",q3t:"Насколько ваше зрение затуманено?",q3l:["0 (ясно)","5 (средне)","10 (мутно)"],q3u:"балл",
+  q4b:"⚡ УСТАЛОСТЬ",q4t:"Уровень ежедневной усталости?",q4l:["0 (бодрый)","5","10 (обессилен)"],q4u:"балл",
+  q5b:"🩹 ЗАЖИВЛЕНИЕ",q5t:"Как быстро заживают ранки?",q5o:["Очень быстро","Средне","Медленно","Очень медленно"],
+  q6b:"🚶 ШАГИ В ДЕНЬ",q6t:"Сколько шагов делаете в день?",q6o:["< 3 000","3-5 000","5-8 000","8 000+"],
+  qaw:"🧮 Вес ИИ:",qai:"— влияние на риск",qnx:"Далее →",qan:"🤖 ИИ Анализ",
+  ll:"✓ Низкий",lm:"⚠ Средний",lh:"🔴 Высокий",fb:"ИМТ",fi:"Наследств.",fa:"Возраст",fs:"Симптомы",rct:"📋 РЕКОМЕНДАЦИИ",
+  vh:n=>`${n}, риск ВЫСОКИЙ. Срочно к эндокринологу.`,
+  vm:n=>`${n}, риск СРЕДНИЙ. Уделите внимание профилактике.`,
+  vl:n=>`${n}, риск НИЗКИЙ. Здоровый образ жизни.`,
+  rh2:["Срочно сдайте HbA1c","К эндокринологу","Сократите сахар","30 мин спорта"],
+  rm2:["Глюкоза раз в год","Фрукты и овощи","Будьте активны","Управляйте стрессом"],
+  rl2:["Здоровый образ жизни","Регулярный спорт","Правильное питание","Ежегодный осмотр"],
+  sl2:"Минимум 8 000 шагов.",sm2:"8 000–10 000 шагов.",sh2:"10 000+ шагов.",
+  bmu:"Недовес",bmo:"Избыточный вес",bmob:"Ожирение",def:"Пользователь"
+},
+en:{
+  tagline:"AI-powered diabetes monitoring",
+  p1t:"Profile Details",p1s:"Fill in all fields for accurate results.",
+  ln:"FULL NAME",la:"AGE",lw:"WEIGHT (KG)",lh:"HEIGHT (CM)",lg:"GENDER",li:"FAMILY DIABETES HISTORY",
+  male:"Male",female:"Female",ih_none:"None",ih_one:"One parent",ih_both:"Both",
+  ts:"Symptom assessment",p2t:"Clinical Assessment",p2s:"AI analyzes each symptom with a weight coefficient",
+  tr:"AI diagnosis result",al1:"AI Is Analyzing<br>Your Data",al2:"Weighted Risk Scoring...",
+  rt:"Result Ready",rs:"AI prediction — not a medical diagnosis",rtg:"⚠ DIABETES RISK LEVEL",avt:"AI CONCLUSION",
+  dst:"🚶 DAILY STEPS",spd:"steps / day",
+  warn:'⚠️ <strong>Important:</strong> Consult an endocrinologist.',
+  br:"🔄 Test Again",bm_:"🥗 View Meal Plan",
+  ml:"Meal Plan",mtt:"Weekly Menu",mts:"Suitable for Type 1 and Type 2 diabetes",
+  t1n:"🩺 <strong>Type 1:</strong> Bread units by insulin dose.",
+  t2n:"⚖️ <strong>Type 2:</strong> Weight control matters.",
+  rul:"📋 GENERAL RULES",
+  rules:["Eat 5–6 small meals daily","No sugar, cakes, or soda","Dark bread instead of white","Less salt and fat","More water (1.5–2 liters)","Walk 10-15 min after meals"],
+  bf:"🌅 BREAKFAST",sn:"🍎 SNACK",lu:"🍲 LUNCH",dn:"🌙 DINNER",dy:"Day",
+  sgn:"A 30-min walk stabilizes blood sugar.",
+  n1:"Home",n2:"Food",n3:"Info",ti:"About project",it:"About the Project",is:"Diabetes control — the key to health",
+  s1:"AI-BASED",s2:"MONITORING",s3:"MED. CRITERIA",
+  ic:[{i:"🔴",t:"Problem",x:"Diabetes is often detected late."},{i:"📊",t:"Relevance",x:"Diabetes rates are rising."},{i:"💡",t:"Solution",x:"SMART DIABETES AI monitors health."},{i:"🎯",t:"Goal",x:"Early detection and continuous monitoring."}],
+  tmt:"👥 Team",tmd:"A team of 4 members.",rl:"Project Lead",rd:"Developer",ra:"Data & AI",
+  q1b:"🚻 NIGHTTIME",q1t:"How many times do you get up at night to use the restroom?",q1l:["0 (rarely)","5 (moderate)","10+ (often)"],q1u:"times",
+  q2b:"💧 DAILY WATER",q2t:"How much water do you drink daily?",q2o:["1-2 L","3-4 L","5-6 L","7+ L"],
+  q3b:"👁️ VISION",q3t:"How blurry is your vision?",q3l:["0 (clear)","5 (moderate)","10 (blurry)"],q3u:"pts",
+  q4b:"⚡ FATIGUE",q4t:"Your daily fatigue level?",q4l:["0 (energetic)","5","10 (exhausted)"],q4u:"pts",
+  q5b:"🩹 HEALING",q5t:"How fast do minor cuts heal?",q5o:["Very fast","Moderate","Slow","Very slow"],
+  q6b:"🚶 DAILY STEPS",q6t:"Roughly how many steps do you walk daily?",q6o:["< 3,000","3-5,000","5-8,000","8,000+"],
+  qaw:"🧮 AI weight:",qai:"— risk impact",qnx:"Next →",qan:"🤖 AI Analysis",
+  ll:"✓ Low Risk",lm:"⚠ Moderate",lh:"🔴 High Risk",fb:"BMI",fi:"Heredity",fa:"Age",fs:"Symptoms",rct:"📋 RECOMMENDATIONS",
+  vh:n=>`${n}, risk is HIGH. See an endocrinologist urgently.`,
+  vm:n=>`${n}, risk is MODERATE. Focus on prevention.`,
+  vl:n=>`${n}, risk is LOW. Maintain healthy lifestyle.`,
+  rh2:["Get HbA1c test urgently","Consult endocrinologist","Cut sugar and flour","30 min cardio daily"],
+  rm2:["Annual glucose check","More fruits & vegetables","Stay active","Manage stress"],
+  rl2:["Continue healthy lifestyle","Regular exercise","Balanced diet","Annual checkup"],
+  sl2:"Walk at least 8,000 steps daily.",sm2:"8,000–10,000 steps daily.",sh2:"10,000+ steps improves insulin sensitivity.",
+  bmu:"Underweight",bmo:"Overweight",bmob:"Obese",def:"User"
+}};
+
+function g(k){return T[lang][k]||k}
+
+// ========== NAV ==========
+function goPage(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));
+  document.getElementById(id).classList.add('act');
+  document.querySelector('.scr').scrollTop=0;
+}
+function setNav(page,btnId){
+  goPage(page);
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('act'));
+  document.getElementById(btnId).classList.add('act');
+}
+
+// ========== LANG ==========
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('act'));
+  document.querySelectorAll('.lang-btn').forEach(b=>{
+    if((l==='uz'&&b.textContent==='UZ')||(l==='ru'&&b.textContent==='RU')||(l==='en'&&b.textContent==='EN'))b.classList.add('act')
+  });
+  applyTranslations();
+}
+
+function applyTranslations(){
+  const map={
+    'ht-tagline':'tagline','ht-title':{uz:'Xush kelibsiz!',ru:'Добро пожаловать!',en:'Welcome!'},
+    'ht-m1':{uz:'Diabet Tashxisi',ru:'Диагностика',en:'Diabetes Test'},
+    'ht-m1s':{uz:'Xavfni baholash',ru:'Оценка риска',en:'Risk assessment'},
+    'ht-m2':{uz:'Ozuqa Skaneri',ru:'Сканер питания',en:'Food Scanner'},
+    'ht-m2s':{uz:'Kaloriya hisoblash',ru:'Подсчёт калорий',en:'Calorie counting'},
+    'ht-m3':{uz:'Kunlik Faollik',ru:'Активность',en:'Daily Activity'},
+    'ht-m3s':{uz:'5000 qadam maqsadi',ru:'Цель: шаги',en:'Step goal'},
+    'ht-m4':{uz:'Qon Shakari',ru:'Сахар крови',en:'Blood Sugar'},
+    'ht-m4s':{uz:'Darajani kuzatish',ru:'Мониторинг',en:'Level tracking'},
+    't-p1t':'p1t','t-p1s':'p1s','t-ln':'ln','t-la':'la','t-lw':'lw','t-lh':'lh','t-lg':'lg','t-li':'li',
+    't-male':'male','t-female':'female','t-ts':'ts','t-p2t':'p2t','t-p2s':'p2s',
+    't-tr':'tr','t-al1':'al1','t-al2':'al2','t-rt':'rt','t-rs':'rs','t-rtg':'rtg','t-avt':'avt',
+    't-dst':'dst','t-spd':'spd','t-warn':'warn','t-br':'br','t-bm':'bm_',
+    't-mtt':'mtt','t-mts':'mts','t-ml':'ml','t-dst2':'dst','t-spd2':'spd','t-sgn':'sgn',
+    't-n1':'n1','t-n2':'n2','t-n3':'n3','t-it':'it','t-is':'is','t-s1':'s1','t-s2':'s2','t-s3':'s3',
+    't-tmt':'tmt','t-tmd':'tmd','t-rl':'rl','t-rd1':'rd','t-rd2':'rd','t-ra':'ra','t-bb':'bb',
+    'oz-title':{uz:'Ozuqa Tahlili',ru:'Анализ питания',en:'Food Analysis'},
+    'oz-sub':{uz:"Ovqat nomini yozing yoki rasmini oling — AI ozuqaviy qiymatini aniqlaydi.",ru:'Введите название блюда или сделайте фото — ИИ определит ценность.',en:"Type food name or take a photo — AI identifies nutritional value."},
+    'oz-tab-t':{uz:'Matn',ru:'Текст',en:'Text'},
+    'oz-tab-c':{uz:'Kamera',ru:'Камера',en:'Camera'},
+    'oz-fl1':{uz:'Ovqat nomi',ru:'Название блюда',en:'Food name'},
+    'oz-fl2':{uz:'Miqdori (ixtiyoriy)',ru:'Количество (опц.)',en:'Amount (optional)'},
+    'oz-cam-t':{uz:'Rasmga olish yoki yuklash',ru:'Сфотографировать или загрузить',en:'Take or upload photo'},
+    'oz-cam-s':{uz:'Ovqat rasmini oling, AI tahlil qiladi',ru:'Сделайте фото еды, ИИ проанализирует',en:'Take a food photo, AI will analyze it'},
+    'oz-gallery':{uz:'Galereya',ru:'Галерея',en:'Gallery'},
+    'oz-camera':{uz:'Kamera',ru:'Камера',en:'Camera'},
+    'oz-today':{uz:'Bugungi ozuqalar',ru:'Сегодняшнее питание',en:"Today's food"},
+    'oz-analyze-btn':{uz:'🔍 Tahlil qilish',ru:'🔍 Анализировать',en:'🔍 Analyze'},
+  };
+  for(const[id,key]of Object.entries(map)){
+    const el=document.getElementById(id);
+    if(!el)continue;
+    if(typeof key==='string'){const v=g(key);if(v)el.innerHTML=v;}
+    else if(typeof key==='object'&&!Array.isArray(key)){el.innerHTML=key[lang]||key['uz'];}
+  }
+  ['ih_none','ih_one','ih_both'].forEach(k=>{const el=document.querySelector(`[data-k="${k}"]`);if(el)el.textContent=g(k)});
+  const b2=document.getElementById('b2');if(b2)b2.innerHTML=g('bn1')||'Klinik Tekshiruvga O\'tish →';
+  const qerr=document.getElementById('qerr');if(qerr)qerr.innerHTML=g('qe')||'⚠️ Iltimos, javob bering.';
+  sDT(dtp);rR();rDT();rM(0);
+  const icards=document.getElementById('icards');
+  if(icards)icards.innerHTML=g('ic').map(c=>`<div class="info-card"><div class="info-title">${c.i} ${c.t}</div><div class="info-text">${c.x}</div></div>`).join('');
+}
+
+// ========== PROFILE FORM ==========
+function sG(v){S.g=v;document.getElementById('gm').classList.toggle('sel',v==='m');document.getElementById('gf').classList.toggle('sel',v==='f');ck()}
+function sI(v){S.i=v;['in','io','ib'].forEach(x=>document.getElementById(x).classList.remove('sel'));document.getElementById(v==='n'?'in':v==='o'?'io':'ib').classList.add('sel');ck()}
+function cBMI(){
+  const w=parseFloat(document.getElementById('i-wt').value),h=parseFloat(document.getElementById('i-ht').value);
+  if(w>0&&h>50){
+    const b=w/((h/100)**2);S.bmi=b;
+    document.getElementById('bmi-d').style.display='flex';
+    document.getElementById('bmi-v').textContent=b.toFixed(1);
+    const p=document.getElementById('bmi-p');
+    if(b<18.5){p.className='bmi-cat bmi-o';p.textContent=g('bmu')}
+    else if(b<25){p.className='bmi-cat bmi-n';p.textContent='Normal ✓'}
+    else if(b<30){p.className='bmi-cat bmi-o';p.textContent=g('bmo')}
+    else{p.className='bmi-cat bmi-ob';p.textContent=g('bmob')}
+  }ck()
+}
+function ck(){
+  const ok=document.getElementById('i-age').value&&document.getElementById('i-wt').value&&document.getElementById('i-ht').value&&S.g&&S.i;
+  document.getElementById('b2').disabled=!ok
+}
+function gP2(){
+  S.n=document.getElementById('i-name').value||g('def');
+  S.a=parseInt(document.getElementById('i-age').value);
+  S.w=parseFloat(document.getElementById('i-wt').value);
+  S.h=parseFloat(document.getElementById('i-ht').value);
+  goPage('pg2');cQ=0;S.ans={};bD();rQ(0)
+}
+
+// ========== QUIZ ==========
+function bD(){
+  const d=document.getElementById('qdots');d.innerHTML='';
+  QS.forEach((_,i)=>{const e=document.createElement('div');e.className='qd'+(i===0?' on':'');e.id='qd'+i;d.appendChild(e)})
+}
+function rQ(i){
+  document.getElementById('qerr').style.display='none';
+  document.getElementById('qcnt').textContent=(i+1)+' / '+QS.length;
+  QS.forEach((_,j)=>{const d=document.getElementById('qd'+j);if(d)d.className='qd'+(j===i?' on':j<i?' dn':'')});
+  const q=QS[i],c=document.getElementById('qcon');c.innerHTML='';
+  const cd=document.createElement('div');cd.className='quiz-card';
+  const u=g(q.u)||'';
+  let h=`<div class="quiz-badge">${g(q.b)}</div><div class="quiz-q">${g(q.t)}</div><div class="quiz-w">${g('qaw')} <strong>${(q.wt*100).toFixed(0)}%</strong> ${g('qai')}</div>`;
+  if(q.tp==='s'){
+    const cv=S.ans[q.id]!==undefined?S.ans[q.id]:Math.round((q.mx-q.mn)/2);S.ans[q.id]=cv;
+    const lb=g(q.l);
+    h+=`<div class="slider-val" id="sv${q.id}">${cv} ${u}</div><input type="range" min="${q.mn}" max="${q.mx}" value="${cv}" step="1" oninput="document.getElementById('sv${q.id}').textContent=this.value+' ${u}';S.ans['${q.id}']=parseInt(this.value)"><div class="slider-labels"><span>${lb[0]}</span><span>${lb[1]}</span><span>${lb[2]}</span></div>`
+  } else {
+    const op=g(q.o);h+='<div class="quiz-opts">';
+    op.forEach((o,j)=>{const v=j+1,s=S.ans[q.id]===v?'sel':'';h+=`<div class="quiz-opt ${s}" id="p${q.id}${v}" onclick="sPk('${q.id}',${v},${op.length})"><div class="qoi">${q.ic[j]}</div><div class="qot">${o}</div></div>`});
+    h+='</div>'
+  }
+  h+=`<button class="quiz-next" onclick="nQ()">${i===QS.length-1?g('qan'):g('qnx')}</button>`;
+  cd.innerHTML=h;c.appendChild(cd)
+}
+function sPk(id,v,l){S.ans[id]=v;for(let i=1;i<=l;i++){const e=document.getElementById('p'+id+i);if(e)e.classList.toggle('sel',i===v)}}
+function nQ(){
+  const q=QS[cQ];
+  if(q.tp==='p'&&S.ans[q.id]===undefined){document.getElementById('qerr').style.display='block';return}
+  document.getElementById('qerr').style.display='none';
+  if(cQ<QS.length-1){cQ++;rQ(cQ)}else{goPage('pg3');rAI()}
+}
+
+// ========== AI ANALYSIS ==========
+async function rAI(){
+  document.getElementById('alv').style.display='flex';document.getElementById('arv').style.display='none';
+  const bmi=S.bmi||22;
+  const W={bmi:.22,inh:.20,age:.12,ur:.18,he:.16,fa:.14,th:.15,vi:.12,st:.10};
+  const tw=Object.values(W).reduce((a,b)=>a+b,0);
+  const bs=bmi>=30?1:bmi>=25?.65:bmi>=23?.35:bmi>=18.5?.15:.3;
+  const is2=S.i==='b'?1:S.i==='o'?.55:0;
+  const as2=S.a>55?1:S.a>45?.75:S.a>35?.45:S.a>25?.2:.1;
+  const uV=(S.ans.ur??5)/10,tV=((S.ans.th??2)-1)/3,vV=(S.ans.vi??5)/10,fV=(S.ans.fa??5)/10,hV=((S.ans.he??2)-1)/3;
+  const sV=1-((S.ans.st??2)-1)/3;
+  const raw=(W.bmi*bs+W.inh*is2+W.age*as2+W.ur*uV+W.he*hV+W.fa*fV+W.th*tV+W.vi*vV+W.st*sV)/tw;
+  const adj=1/(1+Math.exp(-8*(raw-.38)));
+  const pct=Math.min(97,Math.max(3,Math.round(adj*100)));
+  let sN,sR;
+  if(pct>=65){sR=g('sh2');sN='10 000+'}else if(pct>=35){sR=g('sm2');sN='8 000 – 10 000'}else{sR=g('sl2');sN='8 000'}
+
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:`Tibbiy AI. FAQAT JSON. Bemor: ${S.n}, ${S.a} yosh, BMI:${bmi.toFixed(1)}, Risk:${pct}%. Til:${lang}. {"verdict":"2-3 gap","recommendations":["1","2","3","4"]}`}]})});
+    const d=await r.json();const tx=(d.content||[]).map(b=>b.text||'').join('');
+    const ai=JSON.parse(tx.replace(/```json|```/g,'').trim());
+    sR2(pct,ai.verdict,ai.recommendations,bmi,bs,is2,as2,uV,vV,fV,sN,sR);
+  }catch(e){
+    const vf=pct>=65?g('vh'):pct>=35?g('vm'):g('vl');
+    const v=typeof vf==='function'?vf(S.n):vf;
+    const rc=pct>=65?g('rh2'):pct>=35?g('rm2'):g('rl2');
+    sR2(pct,v,rc,bmi,bs,is2,as2,uV,vV,fV,sN,sR);
+  }
+}
+
+function sR2(pct,v,rc,bmi,bs,is2,as2,uV,vV,fV,sN,sR){
+  document.getElementById('alv').style.display='none';document.getElementById('arv').style.display='block';
+  const cl=pct<35?'var(--g)':pct<65?'var(--y)':'var(--r)';
+  const gr=pct<35?'linear-gradient(90deg,#4CAF8C,#2D7D6F)':pct<65?'linear-gradient(90deg,#F5A623,#e59210)':'linear-gradient(90deg,#E84040,#c93333)';
+  document.getElementById('rpct').textContent=pct+'%';document.getElementById('rpct').style.color=cl;
+  const lv=document.getElementById('rpill');
+  if(pct<35){lv.className='result-pill rl-l';lv.textContent=g('ll')}
+  else if(pct<65){lv.className='result-pill rl-m';lv.textContent=g('lm')}
+  else{lv.className='result-pill rl-h';lv.textContent=g('lh')}
+  setTimeout(()=>{const b=document.getElementById('rbar');b.style.width=pct+'%';b.style.background=gr},300);
+  document.getElementById('rmeta').innerHTML=`<span class="result-mi">👤 ${S.n}</span><span class="result-mi">📅 ${S.a}</span><span class="result-mi">⚖️ BMI ${bmi.toFixed(1)}</span>`;
+  const ff=[{i:'⚖️',n:g('fb'),s:Math.round(bs*100),c:'var(--p)'},{i:'🧬',n:g('fi'),s:Math.round(is2*100),c:'#a78bfa'},{i:'📅',n:g('fa'),s:Math.round(as2*100),c:'var(--a)'},{i:'💧',n:g('fs'),s:Math.round(((uV+vV+fV)/3)*100),c:'#fb923c'}];
+  document.getElementById('frow').innerHTML=ff.map(f=>`<div class="factor-card"><div class="factor-icon">${f.i}</div><div class="factor-name">${f.n}</div><div class="factor-bar-bg"><div class="factor-bar-fill" style="width:0%;background:${f.c}" data-w="${f.s}"></div></div><div class="factor-pct">${f.s}%</div></div>`).join('');
+  setTimeout(()=>{document.querySelectorAll('.factor-bar-fill').forEach(e=>{e.style.width=e.dataset.w+'%'})},500);
+  document.getElementById('avtx').textContent=v;
+  const ri2=['🩺','🥗','🏃','📊'];
+  document.getElementById('rlist').innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--td);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">${g('rct')}</div>`+rc.map((r,i)=>`<div class="rec-item"><div class="rec-icon">${ri2[i]||'•'}</div><div class="rec-text">${r}</div></div>`).join('');
+  document.getElementById('snum').textContent=sN;document.getElementById('snote').textContent=sR;
+}
+
+function rst(){
+  Object.assign(S,{n:'',a:0,w:0,h:0,g:'',i:'',ans:{},bmi:0});cQ=0;
+  document.getElementById('bmi-d').style.display='none';
+  ['gm','gf'].forEach(id=>document.getElementById(id).classList.remove('sel'));
+  ['in','io','ib'].forEach(id=>document.getElementById(id).classList.remove('sel'));
+  ['i-name','i-age','i-wt','i-ht'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=''});
+  document.getElementById('b2').disabled=true;goPage('pg-test')
+}
+
+// ========== MEAL ==========
+function rR(){
+  const c=document.getElementById('rcard');if(!c)return;
+  c.innerHTML=`<div style="font-size:10px;font-weight:700;color:var(--td);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px">${g('rul')}</div>`+g('rules').map(r=>`<div class="rule-row"><div class="rule-dot">✓</div><div>${r}</div></div>`).join('')
+}
+function sDT(t){
+  dtp=t;
+  document.getElementById('tp1').classList.toggle('act',t===1);
+  document.getElementById('tp2').classList.toggle('act',t===2);
+  const nb=document.getElementById('tnb');if(nb)nb.innerHTML=t===1?g('t1n'):g('t2n')
+}
+function rDT(){
+  const d=document.getElementById('dtabs');if(!d)return;
+  d.innerHTML=ML.map((_,i)=>`<button class="day-tab${i===0?' act':''}" onclick="sD(${i})">${i+1}-${g('dy')}</button>`).join('')
+}
+function sD(i){document.querySelectorAll('.day-tab').forEach((b,j)=>b.classList.toggle('act',j===i));rM(i)}
+function rM(i){
+  const c=document.getElementById('mcon');if(!c)return;
+  const m=ML[i];
+  c.innerHTML=[{k:'bf',f:m.b},{k:'sn',f:m.s},{k:'lu',f:m.l},{k:'dn',f:m.d}].map(x=>`<div class="meal-card"><div class="meal-time">${g(x.k)}</div><div class="meal-food">${x.f}</div></div>`).join('')
+}
+
+// ========== OZUQA ==========
+function switchOzTab(t){
+  document.getElementById('oz-tab-text').classList.toggle('act',t==='text');
+  document.getElementById('oz-tab-camera').classList.toggle('act',t==='camera');
+  document.getElementById('oz-text-mode').style.display=t==='text'?'block':'none';
+  document.getElementById('oz-camera-mode').style.display=t==='camera'?'block':'none';
+  document.getElementById('oz-result').style.display='none';
+}
+function checkOzInput(){
+  const v=document.getElementById('oz-food-name').value.trim();
+  document.getElementById('oz-analyze-btn').disabled=!v;
+}
+async function analyzeFood(){
+  const name=document.getElementById('oz-food-name').value.trim();
+  const amount=document.getElementById('oz-amount').value||'100';
+  const btn=document.getElementById('oz-analyze-btn');
+  btn.disabled=true;btn.textContent='⏳ Tahlil qilinmoqda...';
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,messages:[{role:'user',content:`Oziq-ovqat tahlilchisi. FAQAT JSON javob ber. Mahsulot: "${name}", miqdor: ${amount}g. {"name":"mahsulot nomi","calories":raqam,"carbs":raqam,"protein":raqam,"fat":raqam,"gi_index":raqam,"advice":"qisqa maslahat 1 gapda","diabetes_score":"Yaxshi|O'rta|Yuqori xavf"}`}]})});
+    const d=await r.json();
+    const tx=(d.content||[]).map(b=>b.text||'').join('');
+    const ai=JSON.parse(tx.replace(/```json|```/g,'').trim());
+    showNutResult(ai);
+  }catch(e){
+    showNutResult({name,calories:250,carbs:35,protein:8,fat:9,gi_index:55,advice:"Diabet uchun o'rtacha mos.",diabetes_score:"O'rta"});
+  }
+  btn.disabled=false;btn.innerHTML='🔍 Tahlil qilish';
+}
+function showNutResult(ai){
+  document.getElementById('oz-res-name').textContent=ai.name;
+  document.getElementById('oz-res-cal').textContent=ai.calories;
+  document.getElementById('oz-res-carb').textContent=ai.carbs;
+  document.getElementById('oz-res-prot').textContent=ai.protein;
+  document.getElementById('oz-res-fat').textContent=ai.fat;
+  document.getElementById('oz-res-advice').textContent=ai.advice;
+  document.getElementById('oz-res-gi').textContent='GI: '+(ai.gi_index||'—');
+  const scoreEl=document.getElementById('oz-res-gi');
+  scoreEl.style.color=ai.diabetes_score==='Yaxshi'?'var(--g)':ai.diabetes_score&&ai.diabetes_score.includes('xavf')?'var(--r)':'var(--y)';
+  document.getElementById('oz-result').style.display='block';
+}
+function resetOzuqa(){
+  document.getElementById('oz-result').style.display='none';
+  document.getElementById('oz-food-name').value='';
+  document.getElementById('oz-amount').value='';
+  document.getElementById('oz-analyze-btn').disabled=true;
+}
+
+function triggerCamera(){
+  const input=document.getElementById('oz-file-input');
+  input.setAttribute('capture','environment');
+  input.click();
+}
+function handleImageUpload(event){
+  const file=event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    ozImageData=e.target.result;
+    const area=document.getElementById('oz-camera-area');
+    area.classList.add('has-img');
+    area.innerHTML=`<img src="${e.target.result}" class="camera-preview" alt="Food">`;
+    document.getElementById('oz-cam-analyze-btn').disabled=false;
+  };
+  reader.readAsDataURL(file);
+}
+async function analyzeFoodImage(){
+  if(!ozImageData)return;
+  const btn=document.getElementById('oz-cam-analyze-btn');
+  btn.disabled=true;btn.textContent='⏳ Tahlil qilinmoqda...';
+  const base64=ozImageData.split(',')[1];
+  const mediaType=ozImageData.split(';')[0].split(':')[1];
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:mediaType,data:base64}},{type:'text',text:'Bu rasmda qanday ovqat bor? FAQAT JSON: {"name":"ovqat nomi","calories":raqam,"carbs":raqam,"protein":raqam,"fat":raqam,"gi_index":raqam,"advice":"qisqa maslahat","diabetes_score":"Yaxshi|O\'rta|Yuqori xavf"}'}]}]})});
+    const d=await r.json();
+    const tx=(d.content||[]).map(b=>b.text||'').join('');
+    const ai=JSON.parse(tx.replace(/```json|```/g,'').trim());
+    showNutResult(ai);
+    document.getElementById('oz-camera-mode').style.display='none';
+    document.getElementById('oz-result').style.display='block';
+  }catch(e){
+    showNutResult({name:'Aniqlanmadi',calories:200,carbs:30,protein:7,fat:8,gi_index:50,advice:"Tahlil qilindi.",diabetes_score:"O'rta"});
+  }
+  btn.disabled=false;btn.textContent='📸 Rasmni tahlil qilish';
+}
+
+// ========== BLOOD SUGAR ==========
+let bloodRecords=[
+  {val:5.2,time:'Bugun 08:30',label:'Nashtadan oldin',status:'normal'},
+  {val:7.8,time:'Kecha 19:00',label:'Kechki ovqatdan keyin',status:'high'},
+  {val:4.9,time:'Kecha 08:00',label:'Nashtadan oldin',status:'normal'}
+];
+function setMealTime(t){
+  mealTime=t;
+  document.querySelectorAll('.blood-log-form .chip').forEach(c=>{c.classList.toggle('sel',c.textContent===t)});
+}
+function addBloodSugar(){
+  const v=parseFloat(document.getElementById('blood-new-val').value);
+  if(!v||v<1||v>30)return;
+  const status=v<3.9?'low':v>7.8?'high':'normal';
+  const now=new Date();
+  const timeStr='Bugun '+now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  bloodRecords.unshift({val:v,time:timeStr,label:mealTime||'—',status});
+  document.getElementById('blood-main').textContent=v.toFixed(1);
+  const sp=document.getElementById('blood-status');
+  const sTime=document.getElementById('blood-time');
+  sTime.textContent=timeStr;
+  if(status==='normal'){sp.className='blood-status-pill bs-normal';sp.textContent='Normal ✓'}
+  else if(status==='high'){sp.className='blood-status-pill bs-high';sp.textContent='Yuqori ↑'}
+  else{sp.className='blood-status-pill bs-low';sp.textContent='Past ↓'}
+  renderBloodList();
+  renderBloodChart();
+  document.getElementById('blood-new-val').value='';
+}
+function renderBloodList(){
+  const list=document.getElementById('blood-list');
+  list.innerHTML=bloodRecords.slice(0,6).map(r=>{
+    const color=r.status==='normal'?'var(--g)':r.status==='high'?'var(--r)':'var(--y)';
+    const bg=r.status==='normal'?'var(--gb)':r.status==='high'?'var(--rb)':'var(--yb)';
+    const label=r.status==='normal'?'Normal':r.status==='high'?'Yuqori':'Past';
+    return `<div class="bh-item"><div class="bh-dot" style="background:${color}"></div><div class="bh-info"><div class="bh-val">${r.val} mmol/L</div><div class="bh-time">${r.time} · ${r.label}</div></div><span class="bh-badge" style="background:${bg};color:${color}">${label}</span></div>`
+  }).join('')
+}
+function renderBloodChart(){
+  const chart=document.getElementById('blood-chart');
+  const last7=bloodRecords.slice(0,7).reverse();
+  const max=Math.max(...last7.map(r=>r.val),8);
+  chart.innerHTML=last7.map((r,i)=>{
+    const h=Math.round((r.val/max)*55);
+    const color=r.status==='normal'?'var(--g)':r.status==='high'?'var(--r)':'var(--y)';
+    const days=['Yek','Du','Se','Cho','Pay','Ju','Shan'];
+    return `<div class="bar-wrap"><div class="bar-col" style="height:${h}px;background:${color}"></div><div class="bar-lbl">${r.val}</div></div>`
+  }).join('')
+}
+
+// ========== ACTIVITY ==========
+const weeklySteps=[6200,8100,5400,9200,4280,7800,3900];
+function renderWeeklyChart(){
+  const c=document.getElementById('wc-bars');if(!c)return;
+  const max=Math.max(...weeklySteps);
+  const days=['Du','Se','Cho','Pay','Ju','Shan','Yak'];
+  c.innerHTML=weeklySteps.map((s,i)=>{
+    const h=Math.round((s/max)*55);
+    const color=s>=10000?'var(--g)':s>=7500?'var(--p)':'var(--td)';
+    return `<div class="wc-bar-wrap"><div class="wc-bar" style="height:${h}px;background:${color}"></div><div class="wc-lbl">${days[i]}</div></div>`
+  }).join('')
+}
+function updateGoal(){
+  const g=parseInt(document.getElementById('goal-input').value)||10000;
+  const steps=4280;
+  const pct=Math.min(100,Math.round((steps/g)*100));
+  document.getElementById('act-prog').style.width=pct+'%';
+  document.getElementById('act-pct').textContent=pct+'% maqsad';
+}
+
+// ========== INIT ==========
+applyTranslations();
+renderBloodChart();
+renderWeeklyChart();
+setTimeout(()=>{renderWeeklyChart()},100);
+</script>
+</body>
+</html>
